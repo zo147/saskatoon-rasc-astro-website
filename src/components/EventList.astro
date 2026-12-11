@@ -1,0 +1,45 @@
+---
+const { events } = Astro.props;
+const fmt = (d, opts) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', ...opts });
+const when = (e) => e.end
+  ? `${fmt(e.date, { month: 'short', day: 'numeric' })} to ${fmt(e.end, { month: 'short', day: 'numeric' })}`
+  : fmt(e.date, { weekday: 'short', month: 'short', day: 'numeric' });
+const months = new Map();
+for (const e of events) {
+  const key = fmt(e.date, { month: 'long', year: 'numeric' });
+  if (!months.has(key)) months.set(key, []);
+  months.get(key).push(e);
+}
+const label = { public: 'Public', meeting: 'Public', member: 'Members', sky: 'Sky event' };
+---
+{[...months].map(([month, list]) => (
+  <section>
+    <h3>{month}</h3>
+    <ul>
+      {list.map((e) => (
+        <li class={e.type}>
+          <span class="when">{when(e)}</span>
+          <span class="badge">{label[e.type]}</span>
+          {e.type === 'meeting' ? (
+            <div>
+              <strong>RASC General Meeting</strong>{e.where && ` (${e.where})`}
+              <div class="agenda">7:00 pm executive meeting · 8:00 pm general meeting · 8:15 pm main program{e.talk && <>: <em>{e.talk}</em></>}</div>
+            </div>
+          ) : <div>{e.title}</div>}
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+<style>
+  h3 { color: #4da6ff; margin: 1.5rem 0 0.5rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { display: grid; grid-template-columns: 8.5rem 5.5rem 1fr; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid #333; }
+  .when { color: #bbb; }
+  .badge { font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 999px; height: fit-content; text-align: center; }
+  .public .badge, .meeting .badge { background: #1f5f2f; }
+  .member .badge { background: #444; }
+  .sky .badge { background: #5a2d82; }
+  .agenda { font-size: 0.85rem; color: #bbb; margin-top: 0.25rem; }
+  @media (max-width: 600px) { li { grid-template-columns: 1fr auto; } li > div { grid-column: 1 / -1; } }
+</style>

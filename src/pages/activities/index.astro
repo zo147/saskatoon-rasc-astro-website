@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+import EventList from '../../components/EventList.astro';
+import events from '../../data/events.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Regina' });
+const sorted = [...events].sort((a, b) => a.date.localeCompare(b.date));
+const upcoming = sorted.filter((e) => (e.end ?? e.date) >= today);
+const past = sorted.filter((e) => (e.end ?? e.date) < today).reverse();
+---
+<BaseLayout title="Activities | RASC Saskatoon Centre">
+  <h1>Activities and events</h1>
+
+  <figure>
+    <img src={`${base}/images/2021-10-11.jpg`} alt="Aurora over Saskatchewan" />
+    <figcaption>Aurora storm, November 4, 2021, by Ron Waldron. Canon SLR, ISO 800, 10 s exposure.</figcaption>
+  </figure>
+
+  <p>Events are free and open to the public unless marked <strong>Members</strong>.</p>
+    <section class="meetings">
+    <h2>General meetings</h2>
+    <p>Monthly at the U of S Observatory, 108 Wiggins Rd. (U of S campus). Members and guests are welcome. Starts at 8 pm.</p>
+    <ul>
+      <li><strong>7:00 pm</strong> Executive meeting (members may attend as observers)</li>
+      <li><strong>8:00 pm</strong> General meeting</li>
+      <li><strong>8:15 pm</strong> Main program</li>
+    </ul>
+    <p><strong>Joining online:</strong> members receive a Zoom registration link and phone-in numbers by email.
+      After registering, you'll get an email invitation with a link to join by computer or a number to phone in.
+      To join by computer, you may need to install the Zoom app first.</p>
+  </section>
+
+  <h2>Upcoming</h2>
+  <EventList events={upcoming} />
+
+  {past.length > 0 && (
+    <details>
+      <summary>Past events</summary>
+      <EventList events={past} />
+    </details>
+  )}
+
+  <div class="columns">
+    <section>
+      <h2>More information</h2>
+      <p>See the <a href={`${base}/newsletters/`}>newsletter</a> or <a href="mailto:sk_centre@rasc.ca">email us</a>.</p>
+      <p>Star party: <a href="mailto:sssp.sk@sasktel.net">sssp.sk@sasktel.net</a> or the <a href="https://sssp.saskatoon.rasc.ca/">SSSP homepage</a>.</p>
+      <p><a href="https://www.rasc.ca/join">Join the Saskatoon Centre</a></p>
+    </section>
+    <section>
+      <h2>Sleaford Observatory</h2>
+      <p>Members can use our <a href={`${base}/sleaford/`}>Sleaford Observatory</a>. Contact
+        <a href="mailto:novachat@sasktel.net">Darrell Chatfield</a> for details.</p>
+    </section>
+    <section>
+      <h2>Observing/Imaging Group</h2>
+      <p>Contact the <a href="mailto:spacerocksandstardust@gmail.com">group coordinator</a> to take part.</p>
+    </section>
+  </div>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  figure { margin: 0 0 1.5rem; text-align: center; }
+  figure img { max-width: 100%; border-radius: 6px; }
+  figcaption { font-size: 0.85rem; color: #bbb; }
+  h2 { color: #4da6ff; margin-top: 2rem; }
+  details { margin-top: 2rem; }
+  summary { cursor: pointer; color: #4da6ff; font-size: 1.1rem; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .columns section { border: 1px solid #333; border-radius: 8px; padding: 0 1.25rem; }
+  a { color: #4da6ff; }
+    .meetings { border: 1px solid #333; border-radius: 8px; padding: 0 1.25rem 0.5rem; margin-top: 1.5rem; }
+</style>
