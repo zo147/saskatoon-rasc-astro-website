@@ -1,0 +1,42 @@
+---
+import fs from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import archiveList from '../data/newsletter-archive.txt?raw';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const RELEASE = 'https://github.com/zo147/saskatoon-rasc-astro-website/releases/download/newsletter-archive';
+const archived = archiveList.split('\n').map((s) => s.trim()).filter(Boolean);
+const current = fs.readdirSync('public/newsletters').filter((f) => /\.pdf$/i.test(f));
+---
+<BaseLayout title="Page not found | RASC Saskatoon Centre">
+  <h1>Page not found</h1>
+  <p id="msg">Sorry, there's nothing at this address. Our website was rebuilt, so some old links no longer work.</p>
+  <p>Try one of these:</p>
+  <ul>
+    <li><a href={`${base}/`}>Home</a></li>
+    <li><a href={`${base}/activities/`}>Activities and events</a></li>
+    <li><a href={`${base}/newsletters/`}>Newsletters, back to the 1970s</a></li>
+    <li><a href={`${base}/about/`}>About us and joining</a></li>
+  </ul>
+  <p>Still stuck? Email <a href="mailto:sk_centre@rasc.ca">sk_centre@rasc.ca</a>.</p>
+
+  <script is:inline define:vars={{ base, RELEASE, archived, current }}>
+    const path = location.pathname;
+    const pdf = path.match(/\/newsletters\/([^/]+\.pdf)$/i);
+    if (pdf) {
+      const file = decodeURIComponent(pdf[1]).toLowerCase();
+      const cur = current.find((f) => f.toLowerCase() === file);
+      const arc = archived.find((f) => f.toLowerCase() === file);
+      if (cur) location.replace(`${base}/newsletters/${cur}`);
+      else if (arc) location.replace(`${RELEASE}/${arc}`);
+      else document.getElementById('msg').textContent =
+        "We couldn't find that newsletter issue. You can browse every issue on the Newsletters page.";
+    } else if (/\/newsletters\/newsletters\.html$/i.test(path)) {
+      location.replace(`${base}/newsletters/`);
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  a { color: #4da6ff; }
+  li { margin: 0.4rem 0; }
+</style>
