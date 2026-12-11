@@ -1,0 +1,35 @@
+---
+const { title = 'RASC Saskatoon Centre' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const links = [
+  ['Home', '/'], ['About', '/about/'], ['Executive', '/executive/'],
+  ['Activities', '/activities/'], ['Newsletters', '/newsletters/'],
+  ['Clear Sky', '/clearsky/'], ['Links', '/links/'],
+  ['Telescopes', '/telescopes/'], ['Sleaford', '/sleaford/'],
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav>
+      {links.map(([label, path]) => (
+        <a href={base + path} aria-current={here === base + path ? 'page' : undefined}>{label}</a>
+      ))}
+      <a href="https://sssp.saskatoon.rasc.ca/">SSSP</a>
+    </nav>
+    <main><slot /></main>
+  </body>
+</html>
+<style is:global>
+  body { margin: 0; background: #000; color: #fff; font-family: system-ui, sans-serif; }
+  nav { display: flex; flex-wrap: wrap; gap: 1rem; padding: 1rem; border-bottom: 1px solid #444; }
+  nav a { color: #ccc; text-decoration: none; }
+  nav a[aria-current] { color: #4da6ff; }
+  main { padding: 1.5rem; }
+</style>
