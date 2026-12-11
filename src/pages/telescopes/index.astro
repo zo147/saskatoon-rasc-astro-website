@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const scopes = [
+  { name: '8-inch Sky-Watcher Dobsonian', count: 3, rate: '$20', deposit: '$40',
+    note: 'Each comes with an eyepiece kit and an Antares 8x50 right-angle finder.' },
+  { name: 'SeeStar S50 smart telescope', count: 1, rate: '$25', deposit: '$50' },
+  { name: 'Dwarf 3 smart telescope', count: 2, rate: '$25', deposit: '$50',
+    note: 'Bring your own tripod. One Dwarf 3 is used for outreach in April (Astronomy Month) and is not available to rent then.' },
+  { name: 'Telrad reflex sight', count: 1, rate: 'Ask', deposit: 'Ask' },
+];
+---
+<BaseLayout title="Telescopes | RASC Saskatoon Centre">
+  <h1>Telescope rentals</h1>
+  <p>RASC members can rent the Centre's telescopes by the month.</p>
+
+  <table>
+    <thead><tr><th>Telescope</th><th>Available</th><th>Per month</th><th>Deposit</th></tr></thead>
+    <tbody>
+      {scopes.map((s) => (
+        <tr>
+          <td><strong>{s.name}</strong>{s.note && <div class="note">{s.note}</div>}</td>
+          <td>{s.count}</td><td>{s.rate}</td><td>{s.deposit}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note">Deposits are paid at pick-up and refunded on return. Students: get in touch to talk about cost.
+    Cheques payable to "Saskatoon Centre RASC". The rental coordinator will give you a receipt for your deposit and first month.</p>
+
+  <div class="columns">
+    <section>
+      <h2>How to rent</h2>
+      <ol>
+        <li>Email <a href="mailto:sk_centre@rasc.ca?subject=Telescope%20rental">sk_centre@rasc.ca</a> with your name, which telescope you'd like, when you'd like to pick it up, and roughly how long you'll keep it.</li>
+        <li>If it's available, we'll set up a pick-up time at the U of S Observatory, where you'll sign a rental agreement and pay the deposit.</li>
+        <li>Rentals are a minimum of one month. If nobody else is waiting, you can extend month by month, up to 6 months, after which it comes back for an inventory and condition check.</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Rental rules</h2>
+      <ul>
+        <li>You must be a member in good standing of the RASC.</li>
+        <li>Check the telescope's condition at pick-up, and return it undamaged. Use the <a href={`${base}/telescopes/ScopeList.pdf`}>kit checklist</a> to make sure everything comes back.</li>
+        <li>Don't touch or clean the eyepieces or mirrors. Keep them dry and covered.</li>
+        <li>Return smart telescopes with a fully charged battery.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="cheer">Have fun with the telescope, and thanks for supporting our Centre.</p>
+  <Contact />
+</BaseLayout>
+
+<style>
+  table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 0.5rem; }
+  th, td { text-align: left; padding: 0.6rem; border-bottom: 1px solid #333; vertical-align: top; }
+  th { color: #4da6ff; }
+  .note { font-size: 0.85rem; color: #bbb; margin-top: 0.25rem; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .columns section { border: 1px solid #333; border-radius: 8px; padding: 0 1.25rem 0.5rem; }
+  h2 { color: #4da6ff; }
+  li { margin: 0.4rem 0; }
+  .cheer { text-align: center; font-weight: bold; }
+  a { color: #4da6ff; }
+  @media (max-width: 600px) { th:nth-child(2), td:nth-child(2) { display: none; } }
+</style>
