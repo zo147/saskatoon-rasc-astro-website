@@ -1,0 +1,64 @@
+[
+  { "section": "RASC centres", "links": [
+    ["RASC National", "https://www.rasc.ca/"],
+    ["St. John's", "http://www.stjohnsrasc.ca/"],
+    ["Halifax", "https://halifax.rasc.ca"],
+    ["New Brunswick", "https://rascnb.ca/"],
+    ["Montréal (SAM)", "http://www.lasam.ca/joomla/"],
+    ["Montréal", "http://www.rascmontreal.org"],
+    ["Ottawa", "https://ottawa.rasc.ca"],
+    ["Kingston", "http://kingston.rasc.ca"],
+    ["Belleville", "http://rascbelleville.ca/"],
+    ["Niagara", "http://astronomyniagara.com/"],
+    ["Toronto", "http://rascto.ca/"],
+    ["Mississauga", "http://mississauga.rasc.ca/"],
+    ["Hamilton", "http://www.hamiltonrasc.ca/"],
+    ["Kitchener-Waterloo", "http://kw.rasc.ca/"],
+    ["Sudbury", "https://sudburyastronomyclub.com"],
+    ["London", "http://www.rasclondon.ca/"],
+    ["Sarnia", "https://sites.google.com/site/rascsarnia/home"],
+    ["Windsor", "http://www.rascwindsor.com/"],
+    ["Thunder Bay", "http://www.tbrasc.org/"],
+    ["Winnipeg", "http://winnipeg.rasc.ca/"],
+    ["Regina", "https://regina.rasc.ca/"],
+    ["Edmonton", "https://edmontonrasc.com/"],
+    ["Calgary", "http://calgary.rasc.ca/"],
+    ["Okanagan", "http://www.ocrasc.ca/"],
+    ["Fraser Valley", "https://www.fvas.net/"],
+    ["Prince George", "https://pgrasc.org/wp/"],
+    ["Vancouver", "http://rasc-vancouver.com/"],
+    ["Victoria", "http://victoria.rasc.ca/"],
+    ["Sunshine Coast", "http://www.coastastronomy.ca/"],
+    ["Yukon", "http://yukonastronomy.com"]
+  ]},
+  { "section": "Members' pages", "links": [
+    ["Ron Waldron: Living Skies Stargazing", "https://m.facebook.com/584316595087745/"],
+    ["Tenho Tuomi: Tuomi Observatory", "http://www.lex.sk.ca/astro/index.html"],
+    ["Tim Yaworski: RASC Astroimaging Certificate", "https://rascastroimaging.zenfolio.com/p216037123"],
+    ["Rick Huziak: The Great Canadian Observing Challenge", "/rick_huziak/The_Great_Canadian_Observing_Challenge.html"],
+    ["Rick Huziak: Geosynchronous Satellite Page", "/rick_huziak/Geosyncs.html"],
+    ["Remembering Gordon Patterson", "https://news.usask.ca/articles/community/2024/remembering-gordon-patterson-from-pow-to-the-university-of-saskatchewan.php"],
+    ["RASC Astroimaging Gallery", "https://rascastroimaging.zenfolio.com/"],
+    ["Astrofoto.ca: Canada's Astrophotographers", "http://www.astrofoto.ca/"],
+    ["Paul Markov, Toronto", "http://www.astrobuysell.com/paul"]
+  ]},
+  { "section": "NASA and data", "links": [
+    ["Jet Propulsion Laboratory", "https://www.jpl.nasa.gov/"],
+    ["NASA Space Science Data Coordinated Archive", "https://nssdc.gsfc.nasa.gov/"],
+    ["STScI Digitized Sky Survey", "https://archive.stsci.edu/cgi-bin/dss_form"],
+    ["Astronomy Picture of the Day", "https://apod.nasa.gov/"]
+  ]},
+  { "section": "Magazines", "links": [
+    ["The Astronomer", "http://www.theastronomer.org/"],
+    ["Sky & Telescope", "https://skyandtelescope.org/"]
+  ]},
+  { "section": "Other", "links": [
+    ["Clear Sky Charts (our page)", "/clearsky/"],
+    ["Starlink visibility", "https://findstarlink.com/"],
+    ["Indiana University Astronomy Department", "http://www.astro.indiana.edu/"],
+    ["Jason Ware's astrophotographs", "http://www.galaxyphoto.com/"],
+    ["SETI Institute", "https://www.seti.org/"],
+    ["Universe Today", "https://www.universetoday.com/"],
+    ["SkyWatch: your astronomical alarm clock", "http://www.sky-watch.com"]
+  ]}
+]
