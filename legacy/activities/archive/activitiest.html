@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RASC Activities</title>
+<link rel="icon" href="https://saskatoon.rasc.ca/favicon.ico" type="image/x-icon">
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #000;
+    color: #fff;
+  }
+
+  header {
+    background-color: #000;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  header h1 {
+    font-size: 1.5em;
+    margin: 0;
+  }
+
+  /* Hamburger + "Menu" */
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: 1.5em;
+  }
+
+  .menu-toggle span {
+    margin-left: 8px;
+    font-size: 1.2em;
+  }
+
+  nav {
+    display: none;
+    flex-direction: column;
+    background-color: #111;
+    text-align: center;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    font-size: 1.3em;
+    border-bottom: 1px solid #333;
+  }
+
+  nav a:hover {
+    background-color: #333;
+  }
+
+  /* Show menu when active */
+  nav.active {
+    display: flex;
+  }
+
+  /* Desktop layout */
+  @media (min-width: 768px) {
+    .menu-toggle {
+      display: none;
+    }
+
+    nav {
+      display: flex;
+      flex-direction: row;
+      justify-content: center;
+      background-color: #000;
+    }
+
+    nav a {
+      border: none;
+      padding: 15px 25px;
+      font-size: 1.1em;
+    }
+
+    nav a:hover {
+      background-color: #222;
+    }
+  }
+
+  /* Content area */
+  .content {
+    background-color: #fff;
+    color: #000;
+    padding: 20px;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>RASC Saskatoon</h1>
+  <div class="menu-toggle" onclick="toggleMenu()">
+    &#9776;<span>Menu</span>
+  </div>
+</header>
+
+<nav id="navMenu">
+  <a href="https://saskatoon.rasc.ca/index.html">Home</a>
+  <a href="https://saskatoon.rasc.ca/about_rasc.html">About</a>
+  <a href="https://saskatoon.rasc.ca/executive.html">Executive</a>
+  <a href="https://saskatoon.rasc.ca/activities.html">Activities</a>
+  <a href="https://saskatoon.rasc.ca/newsletters.html">Newsletters</a>
+  <a href="https://saskatoon.rasc.ca/clearsky.html">Clear Sky</a>
+  <a href="https://saskatoon.rasc.ca/link.html">Links</a>
+  <a href="https://sssp.saskatoon.rasc.ca/" target="_blank">Star Party</a>
+  <a href="https://saskatoon.rasc.ca/telescopes.html">Telescopes</a>
+</nav>
+
+<div class="content">
+  <table width="100%">
+    <tr>
+      <td>
+        <img src="images/centre_header2.jpg" width="600" alt="RASC Header">
+      </td>
+      <td>
+        <h2>Public & Media Events</h2>
+      </td>
+    </tr>
+  </table>
+
+  <p><b>All events are <i>free of charge</i> and open to the general public <i>unless otherwise noted</i>.</b></p>
+
+  <div style="text-indent: 2em; color: green;">
+    <b>Public events are in green text.</b>
+  </div>
+  <div style="text-indent: 2em; color: black;">
+    <b><i>Centre member-only</i></b> events are shown in black text.
+  </div>
+  <div style="text-indent: 2em; color: purple;">
+    <b>Selected astronomical events of interest are in purple text.</b>
+  </div>
+
+  <p><b style="color:red;">INSTRUCTIONS FOR JOINING EXECUTIVE or GENERAL MEETINGS by ZOOM</b></p>
+
+  <p>Download the ZOOM app onto your computer or device (if you haven't already.)</p>
+  <p>
+    An email will be sent to you with the meeting link information.  
+    Email <a href="mailto:sk_centre@rasc.ca">sk_centre@rasc.ca</a> if you did not receive an email.
+  </p>
+
+  <!-- Example content kept -->
+  <h1 style="color:red;">2025</h1>
+  <h2 style="color:red;">November</h2>
+  <p style="color:green;"><b>November 17 - RASC General Meeting - Hybrid: In-person U of S Observatory & Online</b></p>
+  <div style="text-indent:2em; color:black;">7:00 pm - <b>Executive Meeting</b></div>
+  <div style="text-indent:2em; color:green;">8:00 pm - <b>Sharing / Networking</b></div>
+  <div style="text-indent:2em; color:green;">8:15 pm - <b>Main Program</b></div>
+
+  <hr>
+  <h2 style="color:red;">December</h2>
+  <p style="color:black;">
+    <b>December 13 - Observer's/Imaging Group Night at Sleaford Observatory</b><br>Geminid Meteor Shower
+  </p>
+
+  <hr>
+  <p style="color:green;">For more information see our <a href="https://saskatoon.rasc.ca/newsletters.html">Newsletter</a> or 
+  <a href="mailto:sk_centre@rasc.ca">email us</a>.</p>
+</div>
+
+<script>
+  function toggleMenu() {
+    const nav = document.getElementById('navMenu');
+    nav.classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
+
+

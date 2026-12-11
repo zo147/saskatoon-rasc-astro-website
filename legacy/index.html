@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RASC - Saskatoon Centre</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <style>
+    body {
+      margin: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+
+    header {
+      padding: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin: 0.5rem 0;
+    }
+
+    
+    main {
+      padding: 1.5rem;
+    }
+
+    .main-image img {
+      max-width: 90vw;
+      height: auto;
+      border: none;
+      border-radius: 10px;
+    }
+
+    footer {
+      font-size: 0.9rem;
+      color: #ccc;
+      margin-top: 2rem;
+      padding: 1rem;
+      border-top: 1px solid #333;
+    }
+
+    footer a {
+      color: #4da6ff;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.6rem;
+      }
+
+      .main-image img {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="menu"></div>
+  <script src="/menu.js"></script>
+
+  <main>
+    <div class="main-image">
+      <a href="about_rasc.html">
+        <img src="images/home4.jpg" alt="RASC Home">
+      </a>
+    </div>
+  </main>
+
+  <footer>
+  <span>
+    <a href="https://www.facebook.com/rascyxe/">
+        <img src="icons/icon_fb.png" title="Find us on Facebook" style="width: 50px; height: auto; padding: 25px;">
+    </a>
+    <a href="https://www.instagram.com/rascyxe/">
+        <img src="icons/icon_insta.png" title="Find us on Instagram" style="width: 50px; height: auto; padding: 25px;">
+    </a>
+    <a href="mailto:sk_centre@rasc.ca?subject=RASC Saskatoon Centre Web Site">
+        <img src="icons/icon_email.png" title="Drop us an Email" style="width: 50px; height: auto; padding: 25px;">
+    </a>
+  </span>
+    <p>
+      Website maintained by
+      <a href="mailto:lyndon.winfield@gmail.com,zoechapman147@gmail.com?subject=RASC Saskatoon Centre Web Site">Lyndon Winfield & Zo Chapman</a>
+    </p>
+   <span style="font-size: 0.7em;"><p><i>Hubble Telescope image of NGC 4414 courtesy of the Space Telescope Science Institute</i></p></span>
+  </footer>
+
+  <script>
+    // toggle exactly as in Executive page:
+    function toggleMenu() {
+      const navLinks = document.getElementById('navLinks');
+      // when mobile: navLinks is hidden by default (display !== 'flex')
+      navLinks.style.display = (navLinks.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    // Ensure correct initial state if user resizes after interaction:
+    window.addEventListener('resize', () => {
+      const navLinks = document.getElementById('navLinks');
+      if (window.innerWidth >= 768) {
+        navLinks.style.display = 'flex';
+      } else {
+        // don't override user's manual open/close if they used the toggle;
+        // but if it's the initial load, ensure it's hidden on small screens:
+        if (!navLinks.dataset.toggled) navLinks.style.display = 'none';
+      }
+    });
+
+    // Mark dataset.toggled when user clicks so resize handler doesn't clobber preference:
+    document.querySelector('.menu-toggle').addEventListener('click', () => {
+      const navLinks = document.getElementById('navLinks');
+      navLinks.dataset.toggled = '1';
+    });
+
+    // set initial desktop state (in case loaded on wide screen)
+    if (window.innerWidth >= 768) {
+      document.getElementById('navLinks').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
