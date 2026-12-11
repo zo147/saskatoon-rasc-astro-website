@@ -1,7 +1,81 @@
 ---
+import fs from 'node:fs';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import events from '../data/events.json';
+import { parseNewsletter, sortIssues } from '../lib/newsletters.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Regina' });
+const upcoming = [...events]
+  .filter((e) => (e.end ?? e.date) >= today)
+  .sort((a, b) => a.date.localeCompare(b.date))
+  .slice(0, 4);
+const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
+
+const latest = fs.readdirSync('public/newsletters')
+  .filter((f) => /\.pdf$/i.test(f))
+  .map(parseNewsletter).sort(sortIssues).at(-1);
 ---
 <BaseLayout>
-  <h1>RASC Saskatoon Centre</h1>
-  <p>New site under construction.</p>
+  <section class="hero">
+    <img src={`${base}/images/home4.jpg`} alt="Royal Astronomical Society of Canada, Saskatoon Centre" />
+    <div>
+      <h1>Welcome to the RASC Saskatoon Centre</h1>
+      <p>We're Saskatoon's astronomy club, for everyone from first-time stargazers to seasoned observers and astrophotographers.</p>
+      <p>We meet on the third Monday of the month, September to June, at 8 pm at the U of S Observatory, in person and online.
+        Meetings are free and open to the public.</p>
+      <p class="buttons">
+        <a class="button" href={`${base}/about/`}>About us and joining</a>
+        <a class="button secondary" href={`${base}/activities/`}>All events</a>
+      </p>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="card">
+      <h2>Coming up</h2>
+      {upcoming.length ? (
+        <ul>
+          {upcoming.map((e) => (
+            <li>
+              <span class="when">{fmt(e.date)}</span>
+              {e.type === 'meeting' ? `RASC General Meeting${e.talk ? `: ${e.talk}` : ''}` : e.title}
+              {e.type === 'member' && <span class="tag">Members</span>}
+            </li>
+          ))}
+        </ul>
+      ) : <p>No events scheduled yet. Check back soon.</p>}
+      <a href={`${base}/activities/`}>Full calendar</a>
+    </section>
+
+    {latest && (
+      <section class="card">
+        <h2>Latest newsletter</h2>
+        <p><em>Saskatoon Skies</em>, {latest.label} {latest.year}</p>
+        <p><a class="button" href={`${base}/newsletters/${latest.file}`} target="_blank" rel="noopener">Read it</a></p>
+        <a href={`${base}/newsletters/`}>All issues, back to the 1970s</a>
+      </section>
+    )}
+  </div>
+
+  <p class="credit">Hubble Space Telescope image of NGC 4414 courtesy of the Space Telescope Science Institute.</p>
 </BaseLayout>
+
+<style>
+  .hero { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; }
+  .hero img { width: 100%; max-width: 320px; border-radius: 10px; margin: 0 auto; }
+  .hero > div { flex: 1 1 320px; }
+  h1 { margin-top: 0; }
+  .buttons { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .button { display: inline-block; padding: 0.6rem 1.1rem; border-radius: 6px; background: #4da6ff; color: #000; font-weight: bold; text-decoration: none; }
+  .button.secondary { background: transparent; color: #4da6ff; border: 1px solid #4da6ff; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .card { border: 1px solid #333; border-radius: 8px; padding: 0 1.25rem 1.25rem; }
+  h2 { color: #4da6ff; }
+  ul { list-style: none; padding: 0; }
+  li { padding: 0.5rem 0; border-bottom: 1px solid #222; }
+  .when { display: block; font-size: 0.85rem; color: #bbb; }
+  .tag { font-size: 0.7rem; background: #444; padding: 0.1rem 0.45rem; border-radius: 999px; margin-left: 0.4rem; }
+  a { color: #4da6ff; }
+  .credit { font-size: 0.75rem; color: #888; text-align: center; margin-top: 2rem; }
+</style>
