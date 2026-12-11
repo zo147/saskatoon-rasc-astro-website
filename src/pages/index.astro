@@ -21,12 +21,11 @@ const latest = fs.readdirSync('public/newsletters')
     <img src={`${base}/images/home4.jpg`} alt="Royal Astronomical Society of Canada, Saskatoon Centre" />
     <div>
       <h1>Welcome to the RASC Saskatoon Centre</h1>
-      <p>We're Saskatoon's astronomy club, for everyone from first-time stargazers to seasoned observers and astrophotographers.</p>
-      <p>We meet on the third Monday of the month, September to June, at 8 pm at the U of S Observatory, in person and online.
+      <p>We are Saskatoon's astronomy club, for everyone from first-time stargazers to seasoned observers and astrophotographers.</p>
+      <p>We meet on the third Monday of the month at 8 pm at the U of S Observatory, in person and online.
         Meetings are free and open to the public.</p>
       <p class="buttons">
         <a class="button" href={`${base}/about/`}>About us and joining</a>
-        <a class="button secondary" href={`${base}/activities/`}>All events</a>
       </p>
     </div>
   </section>
@@ -53,7 +52,6 @@ const latest = fs.readdirSync('public/newsletters')
         <h2>Latest newsletter</h2>
         <p><em>Saskatoon Skies</em>, {latest.label} {latest.year}</p>
         <p><a class="button" href={`${base}/newsletters/${latest.file}`} target="_blank" rel="noopener">Read it</a></p>
-        <a href={`${base}/newsletters/`}>All issues, back to the 1970s</a>
       </section>
     )}
   </div>
