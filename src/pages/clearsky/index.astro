@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+
+const sites = [
+  ['Saskatoon', 'Saskatoon'],
+  ['Sleaford Observatory', 'SleafordObs'],
+  ['Cypress Hills Dark-Sky Preserve and SSSP', 'SaskSumPty'],
+  ['Grasslands West Dark-Sky Preserve (Val Marie, SK)', 'GrssNPESK'],
+  ['Grasslands East Dark-Sky Preserve (Rock Creek campground)', 'GNPEBSK'],
+];
+---
+<BaseLayout title="Clear Sky Charts | RASC Saskatoon Centre">
+  <h1>Clear Sky Charts</h1>
+  <p>Astronomer's forecasts for local observing sites: cloud cover, transparency, seeing and darkness
+    for the next two days. Click a chart for its key and full forecast.</p>
+
+  {sites.map(([name, id]) => (
+    <section>
+      <h2><a href={`https://www.cleardarksky.com/c/${id}key.html`}>{name}</a></h2>
+      <div class="chart">
+        <a href={`https://www.cleardarksky.com/c/${id}key.html`}>
+          <img src={`https://www.cleardarksky.com/c/${id}cs0.gif`} alt={`Clear Sky Chart for ${name}`} loading="lazy" />
+        </a>
+      </div>
+    </section>
+  ))}
+
+  <p class="credit">Charts by Attilla Danko at <a href="https://www.cleardarksky.com/">cleardarksky.com</a>, using forecasts from Environment Canada.</p>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  section { margin: 1.5rem 0; }
+  h2 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .chart { overflow-x: auto; background: #fff; border-radius: 4px; padding: 4px; }
+  .chart img { display: block; }
+  .credit { font-size: 0.85rem; color: #bbb; margin-top: 2rem; }
+  a { color: #4da6ff; }
+</style>
