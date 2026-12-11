@@ -1,0 +1,57 @@
+---
+import fs from 'node:fs';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = `${base}/photos`;
+const has = (f) => fs.existsSync(`public/photos/${f}`);
+
+const galleries = [
+  { by: 'Al Hartridge', photos: [
+    ['M31', 'm31.gif', 'm31s.gif'],
+    ['M42', 'm42-3c.gif', 'm42-3s.gif'],
+    ['NGC 4565', 'n4565.gif', 'n4565s.gif'],
+    ['NGC 2903', '2903.gif', '2903s.gif'],
+    ['NGC 7479', '7479.gif', '7479s.gif'],
+    ['California Nebula', 'calneb.gif', 'calnebs.gif'],
+    ['M51', 'm51.gif', 'm51s.gif'],
+  ]},
+  { by: 'Tyrone Klassen (CCD)', photos: [
+    ['A satellite', 'satellite.gif', 'satellites.gif'],
+    ['M1, M31, M81 and M82', 'm1_m31_m81_m82_b.gif', 'm1_m31_m81_m82_s.gif'],
+  ]},
+  { by: 'Tenho Tuomi (digital camera)', photos: [
+    ['M31, the Andromeda Galaxy', 'M31_44.gif', 'M31_44s.gif'],
+    ['M45, the Pleiades', 'M45_44.gif', 'M45_44s.gif'],
+  ]},
+];
+---
+<BaseLayout title="Astrophotos | RASC Saskatoon Centre">
+  <h1>Members' astrophotos</h1>
+  <p>Click a photo to see it full size.</p>
+
+  {galleries.map((g) => (
+    <section>
+      <h2>{g.by}</h2>
+      <div class="grid">
+        {g.photos.map(([title, full, thumb]) => (
+          <figure>
+            <a href={`${dir}/${full}`}><img src={`${dir}/${has(thumb) ? thumb : full}`} alt={title} loading="lazy" /></a>
+            <figcaption>{title}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  h2 { color: #4da6ff; margin-top: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
+  figure { margin: 0; text-align: center; }
+  img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1px solid #333; }
+  a:hover img { border-color: #4da6ff; }
+  figcaption { font-size: 0.85rem; color: #bbb; margin-top: 0.3rem; }
+</style>
