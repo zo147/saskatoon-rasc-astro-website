@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dir = `${base}/sleaford`;
+---
+<BaseLayout title="Sleaford Observatory | RASC Saskatoon Centre">
+  <h1>Sleaford Observatory</h1>
+
+  <figure>
+    <img src={`${dir}/Sleaford2.gif`} alt="Aerial view of the Sleaford Observatory site" />
+    <figcaption>Aerial view looking north-northwest, November 4, 2001. Photo by Rick Huziak.</figcaption>
+  </figure>
+
+  <p>The Sleaford Observatory is jointly owned by the Saskatoon Centre and the University of Saskatchewan.
+    The 3-acre site is enclosed by a windbreak and includes the undeveloped "3rd Acre". The Warm-up Shelter
+    and Patterson Observatory were moved here from the Centre's old Rystrom Observatory; the shelter has since
+    been expanded and now has a heated composting toilet. The University's 4-telescope roll-off observatory
+    is 21.3 m (70 ft) long.</p>
+
+  <div class="columns">
+    <section>
+      <h2>Using the site</h2>
+      <p>The observatory is open to RASC members in good standing, U of S students and staff, and their supervised guests.</p>
+      <p>Members can get a key after basic training from any member of the Sleaford Site Committee. Contact
+        <a href="mailto:novachat@sasktel.net">Darrell Chatfield</a> to arrange it.</p>
+      <p>Read the <a href={`${dir}/sleaford-users-manual.pdf`}>Sleaford Observatory Users Manual</a> (PDF, version 4, 2016) before your first visit.</p>
+    </section>
+    <section>
+      <h2>Directions</h2>
+      <p>
+        <a href="https://maps.app.goo.gl/3EHrwqnaWfTnGHHB9" target="_blank" rel="noopener">Google Maps</a> ·
+        <a href="https://maps.apple.com/place?coordinate=52.085313%2C-105.920970&name=Sleaford+Observatory" target="_blank" rel="noopener">Apple Maps</a>
+      </p>
+      <a href={`${dir}/Sleaford.jpg`}><img class="map" src={`${dir}/Sleaford.jpg`} alt="Map with directions to the Sleaford Observatory" /></a>
+    </section>
+  </div>
+
+  <h2>Roll-off roof for Skynet, December 2019</h2>
+  <p>Daryl Janzen wrote: "Here are a couple of videos I just took from home of the Sleaford roll-off opening and closing.
+    The PROMPT telescope pier will be where the black stool is sitting, between the closest and next closest telescopes
+    to the cameras. Scott and I were out at Sleaford a couple of days this week getting all the control wiring done,
+    and Kim and I went out again today to sort out some computer issues. This marks a significant milestone towards
+    setting up the Skynet robotic telescope at Sleaford, and participating in multi-messenger astronomy at the U of S."</p>
+  <div class="videos">
+    <figure><video controls preload="metadata"><source src={`${dir}/inside.mov`} type="video/mp4" /></video><figcaption>Inside camera</figcaption></figure>
+    <figure><video controls preload="metadata"><source src={`${dir}/outside.mov`} type="video/mp4" /></video><figcaption>Outside camera</figcaption></figure>
+  </div>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  figure { margin: 0 0 1.5rem; text-align: center; }
+  figure img, video { max-width: 100%; border-radius: 6px; }
+  figcaption { font-size: 0.85rem; color: #bbb; }
+  .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .columns section { border: 1px solid #333; border-radius: 8px; padding: 0 1.25rem 1rem; }
+  .map { max-width: 100%; border-radius: 4px; }
+  .videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+  h2 { color: #4da6ff; }
+  a { color: #4da6ff; }
+</style>
