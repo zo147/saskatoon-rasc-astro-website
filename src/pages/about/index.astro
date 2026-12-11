@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Contact from '../../components/Contact.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <BaseLayout title="About | RASC Saskatoon Centre">
@@ -52,11 +53,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
   </div>
 
-  <section class="contact">
-    <h2>Questions?</h2>
-    <p>Email <a href="mailto:sk_centre@rasc.ca">sk_centre@rasc.ca</a></p>
-    <address>RASC Inc.<br />PO Box 31086, RPO Broadway<br />Saskatoon, SK S7H 5S8</address>
-  </section>
+<Contact />
 </BaseLayout>
 
 <style>
@@ -67,6 +64,5 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   table { border-collapse: collapse; width: 100%; }
   th, td { padding: 0.5rem; text-align: center; border-bottom: 1px solid #333; }
   .note { font-size: 0.9rem; color: #bbb; }
-  .contact { text-align: center; }
   a { color: #4da6ff; }
 </style>

@@ -1,0 +1,32 @@
+{
+  "term": "2025-2026",
+  "executive": [
+    ["President", "John Takala"],
+    ["Vice-President", "Nick Larsen"],
+    ["National Council Rep", "Joelle Sheard-Patrick"],
+    ["Secretary", "Lorie Tedford"],
+    ["Treasurer", "Les Dickson"]
+  ],
+  "support": [
+    ["Past President", "Brent Burlingham"],
+    ["Librarian/Archivist", "Darrell Chatfield"],
+    ["Activities Coordinator", "Joelle Sheard-Patrick"],
+    ["Newsletter Editor", "Colin Chatfield"],
+    ["Web Master", "Andrew Kostiuk"],
+    ["Web Content Editor", "Tenho Tuomi"],
+    ["Sleaford Maintenance Coordinator", "Darrell Chatfield"],
+    ["Observers/Imaging Group Coordinator", "Brent Burlingham"],
+    ["Speaker Coordinator", "Jeff Swick"],
+    ["Telescope Rental Coordinator", ""],
+    ["Photographers", "George Charpentier, Colin Chatfield"],
+    ["Social Media Coordinator", "Colin Chatfield"],
+    ["Observing Certificate Coordinator", "Darrell Chatfield"],
+    ["Fundraising Coordinator", "Verity Moore-Wright"]
+  ],
+  "board": ["George Charpentier", "Mark De Jong", "Yannis Pahatouroglou"],
+  "committees": [
+    { "name": "Saskatchewan Summer Star Party", "members": ["Rick Huziak (Chair)", "George Charpentier", "Andrew Kostiuk", "Greg Fusick", "Joelle Sheard-Patrick", "Brent Harrold", "Lorie Tedford", "Gordon Sarty", "Vance Petriew (Regina)", "Pierre Schierle (Regina)"] },
+    { "name": "Sleaford Joint Site Committee", "members": ["Yannis Pahatouroglou (RASC)", "Darrell Chatfield (RASC)", "Daryl Janzen (USask)", "Mark Wurtz (USask)"] },
+    { "name": "Constitution Committee", "members": ["Les Dickson"] }
+  ]
+}
