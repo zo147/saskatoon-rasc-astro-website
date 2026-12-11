@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="About | RASC Saskatoon Centre">
+  <h1>About RASC Saskatoon</h1>
+
+  <img class="group" src={`${base}/images/rasc_info_group.jpg`} alt="RASC Saskatoon Centre members" />
+
+  <p>
+    The Saskatoon Centre of the Royal Astronomical Society of Canada (RASC) meets on the
+    third Monday of every month from September through June at 8:00 p.m. at the
+    U. of S. Observatory, 108 Wiggins Rd., University of Saskatchewan campus.
+    See the <a href={`${base}/newsletters/`}>latest newsletter</a> for possible changes
+    in meeting date or location.
+  </p>
+  <p>
+    <strong>Meetings are held in a hybrid format: attend in person, or by Zoom.</strong>
+    See the <a href={`${base}/activities/`}>Activities</a> page for how to join online.
+  </p>
+  <p>
+    Meetings are open to the public and free. See the
+    <a href="https://www.rasc.ca/bulletin">RASC Bulletin</a> for national news.
+  </p>
+
+  <div class="columns">
+    <section>
+      <h2>How to join</h2>
+      <p>Membership is open to everyone with an interest in astronomy. Members receive the
+        electronic <a href="https://www.rasc.ca/journal">Journal</a> and the annual
+        <a href="https://www.rasc.ca/handbook">Observer's Handbook</a>.</p>
+      <table>
+        <thead><tr><th>Regular</th><th>Youth</th><th>Family</th></tr></thead>
+        <tbody><tr><td>$121.00</td><td>$71.10</td><td>See webpage</td></tr></tbody>
+      </table>
+      <p class="note">Fees in CAD, and include both Saskatoon Centre and national RASC membership.
+        <em>Saskatoon Skies</em>, the club newsletter, is free online.</p>
+    </section>
+
+    <section>
+      <h2>New members</h2>
+      <ol>
+        <li>Join online at <a href="https://www.rasc.ca/join">rasc.ca/join</a> (Visa and Mastercard accepted).</li>
+        <li>Or call the RASC National Office (9 AM to 4:30 PM ET) at (519) 783-1529.</li>
+      </ol>
+      <h2>Renewing members</h2>
+      <ol>
+        <li>Renew online at <a href="https://secure.rasc.ca/account/login?referer=membership%2Faccount">secure.rasc.ca</a>.</li>
+        <li>Or mail the renewal form you received to the RASC National Office.</li>
+        <li>Or call the RASC National Office (9 AM to 5:30 PM ET) at (519) 783-1529.</li>
+      </ol>
+    </section>
+  </div>
+
+  <section class="contact">
+    <h2>Questions?</h2>
+    <p>Email <a href="mailto:sk_centre@rasc.ca">sk_centre@rasc.ca</a></p>
+    <address>RASC Inc.<br />PO Box 31086, RPO Broadway<br />Saskatoon, SK S7H 5S8</address>
+  </section>
+</BaseLayout>
+
+<style>
+  .group { float: left; max-width: min(320px, 100%); margin: 0 1rem 1rem 0; border-radius: 6px; }
+  .columns { clear: both; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+  .columns section { border: 1px solid #333; border-radius: 8px; padding: 1rem 1.25rem; }
+  h2 { color: #4da6ff; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { padding: 0.5rem; text-align: center; border-bottom: 1px solid #333; }
+  .note { font-size: 0.9rem; color: #bbb; }
+  .contact { text-align: center; }
+  a { color: #4da6ff; }
+</style>
